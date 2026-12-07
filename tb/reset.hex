@@ -1,0 +1,9 @@
+// One 32-bit MIPS word per line. PC labels below are byte addresses.
+2003005b  //   0  addi $3,$0,91     commits before warm reset
+2002000c  //   4  addi $2,$0,12
+2003002c  //   8  addi $3,$0,44     in W when reset is reasserted
+ac020004  //  12  sw $2,4($0)       in M at the same time
+8c040000  //  16  lw $4,0($0)       in E
+10800001  //  20  beq $4,$0,1       held in D
+20050037  //  24  addi $5,$0,55
+ac050008  //  28  sw $5,8($0)       restart signature

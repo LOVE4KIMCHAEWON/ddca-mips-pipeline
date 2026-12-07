@@ -1,0 +1,26 @@
+// One 32-bit MIPS word per line. PC labels below are byte addresses.
+20010003  //   0  addi $1,$0,3
+20210004  //   4  addi $1,$1,4      newer value of $1
+00211020  //   8  add $2,$1,$1      M and W both match $1
+00411822  //  12  sub $3,$2,$1      M to A, W to B
+00432024  //  16  and $4,$2,$3      W to A, M to B
+00432825  //  20  or $5,$2,$3       W writes $2 while D reads it
+2006fffd  //  24  addi $6,$0,-3
+00c1382a  //  28  slt $7,$6,$1
+0026402a  //  32  slt $8,$1,$6
+20090014  //  36  addi $9,$0,20     byte address base
+ad25fffc  //  40  sw $5,-4($9)      negative offset, RAM word 4
+8d2afffc  //  44  lw $10,-4($9)     load 15 from byte address 16
+01475820  //  48  add $11,$10,$7    load-use on rs
+ad2b0000  //  52  sw $11,0($9)      ALU result to store data
+8d2c0000  //  56  lw $12,0($9)
+ad2c0004  //  60  sw $12,4($9)      load-use on store data
+8d2d0004  //  64  lw $13,4($9)
+200d0015  //  68  addi $13,$0,21    slide 86 also stalls on this destination field
+20000063  //  72  addi $0,$0,99     discard this write to $0
+00007020  //  76  add $14,$0,$0
+8d2f0008  //  80  lw $15,8($9)      fixture 0x80000000
+8d30000c  //  84  lw $16,12($9)     fixture 0x7fffffff
+01f0882a  //  88  slt $17,$15,$16   load-use on rt, compare signed extremes
+020f902a  //  92  slt $18,$16,$15
+ad310010  //  96  sw $17,16($9)

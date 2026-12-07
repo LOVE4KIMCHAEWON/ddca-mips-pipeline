@@ -1,0 +1,31 @@
+// One 32-bit MIPS word per line. PC labels below are byte addresses.
+20010004  //   0  addi $1,$0,4
+20020004  //   4  addi $2,$0,4
+20030005  //   8  addi $3,$0,5
+20080004  //  12  addi $8,$0,4      seed the old load destination
+2014004d  //  16  addi $20,$0,77    wrong-path register sentinel
+20010009  //  20  addi $1,$0,9
+10220002  //  24  beq $1,$2,2       stale equality, actually not taken
+20050021  //  28  addi $5,$0,33     must execute
+20060009  //  32  addi $6,$0,9
+10260001  //  36  beq $1,$6,1       ALU to comparator B, taken
+20140063  //  40  addi $20,$0,99    wrong-path register write
+20070004  //  44  addi $7,$0,4
+8c080004  //  48  lw $8,4($0)       address 4 holds the value 9
+11070002  //  52  beq $8,$7,2       address equals $7, load value differs
+ac05000c  //  56  sw $5,12($0)      must store after the comparison resolves
+8c090004  //  60  lw $9,4($0)
+10290001  //  64  beq $1,$9,1       load to comparator B, taken
+ac140010  //  68  sw $20,16($0)     wrong-path store
+200a0002  //  72  addi $10,$0,2
+214affff  //  76  addi $10,$10,-1
+11400002  //  80  beq $10,$0,2      exit on the second iteration
+1000fffd  //  84  beq $0,$0,-3      back to byte PC 76
+2014ffff  //  88  addi $20,$0,-1    wrong path on both iterations
+ac0a0014  //  92  sw $10,20($0)
+10220001  //  96  beq $1,$2,1       ready operands, not taken
+200b0011  // 100  addi $11,$0,17
+200d0006  // 104  addi $13,$0,6
+116b0001  // 108  beq $11,$11,1     one instruction separates the producer and branch
+ac010018  // 112  sw $1,24($0)      wrong-path store
+200c0017  // 116  addi $12,$0,23    last branch target
