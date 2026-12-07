@@ -1,0 +1,43 @@
+DDCA Figure 7.58 simulation results
+
+Icarus Verilog / VVP (WebAssembly build, @veriflow/iverilog-wasm 0.1.4)
+
+PASS decode | 4096 Op/Funct pairs, 133 RF writes, 64 stores, 64 branches
+tb/tb_decode.sv:57: $finish called at 4097000 (1ps)
+VCD info: dumpfile sim/data.vcd opened for output.
+PASS data | 18 registers checked, 4 stalls, 4 stores
+RAM words 4, 5, 6, 9 = 15 16 16 1
+tb/tb_data.sv:130: $finish called at 351000 (1ps)
+VCD info: dumpfile sim/branch.vcd opened for output.
+C7 D_PC=24 StallD=1 ForwardAD=0 ForwardBD=0 PCSrcD=1
+C8 D_PC=24 StallD=0 ForwardAD=1 ForwardBD=0 PCSrcD=0
+C11 D_PC=36 StallD=1 ForwardAD=0 ForwardBD=0 PCSrcD=x
+C12 D_PC=36 StallD=0 ForwardAD=0 ForwardBD=1 PCSrcD=1
+C16 D_PC=52 StallD=1 ForwardAD=0 ForwardBD=1 PCSrcD=1
+C17 D_PC=52 StallD=1 ForwardAD=1 ForwardBD=0 PCSrcD=1
+C18 D_PC=52 StallD=0 ForwardAD=0 ForwardBD=0 PCSrcD=0
+C21 D_PC=64 StallD=1 ForwardAD=0 ForwardBD=0 PCSrcD=x
+C22 D_PC=64 StallD=1 ForwardAD=0 ForwardBD=1 PCSrcD=0
+C23 D_PC=64 StallD=0 ForwardAD=0 ForwardBD=0 PCSrcD=1
+C27 D_PC=80 StallD=1 ForwardAD=1 ForwardBD=0 PCSrcD=0
+C28 D_PC=80 StallD=0 ForwardAD=1 ForwardBD=0 PCSrcD=0
+C29 D_PC=84 StallD=0 ForwardAD=0 ForwardBD=0 PCSrcD=1
+C32 D_PC=80 StallD=1 ForwardAD=0 ForwardBD=0 PCSrcD=0
+C33 D_PC=80 StallD=0 ForwardAD=1 ForwardBD=0 PCSrcD=1
+C36 D_PC=96 StallD=0 ForwardAD=0 ForwardBD=0 PCSrcD=0
+C39 D_PC=108 StallD=0 ForwardAD=1 ForwardBD=1 PCSrcD=1
+PASS branch | 8 held cycles, 5 taken, 4 not taken, 2 stores
+tb/tb_branch.sv:147: $finish called at 461000 (1ps)
+VCD info: dumpfile sim/reset.vcd opened for output.
+PASS reset | cold start, stalled warm reset, suppressed W/M writes, restart
+Restart RAM words 1, 2 = 12 55
+tb/tb_reset.sv:75: $finish called at 251000 (1ps)
+
+Verilator (Python distribution 5.48.0, simulation banner 5.49)
+
+PASS decode | 4096 Op/Funct pairs, 133 RF writes, 64 stores, 64 branches
+PASS data | 18 registers checked, 4 stalls, 4 stores
+RAM words 4, 5, 6, 9 = 15 16 16 1
+PASS branch | 8 held cycles, 5 taken, 4 not taken, 2 stores
+PASS reset | cold start, stalled warm reset, suppressed W/M writes, restart
+Restart RAM words 1, 2 = 12 55
